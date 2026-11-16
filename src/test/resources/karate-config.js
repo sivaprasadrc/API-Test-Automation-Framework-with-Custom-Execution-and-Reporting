@@ -22,15 +22,10 @@ function fn() {
     if (env === 'uat' && !config.baseUrl.toLowerCase().includes('uat')) {
         throw new Error('Invalid UAT URL. Expected URL containing "uat".');
     }
-    if (env === 'prod' &&
-        java.lang.System.getProperty('karate.confirmProd') !== 'true') {
-        throw new Error(
-            'PRODUCTION execution blocked. Use -Dkarate.confirmProd=true with your command to proceed.'
-        );
+    if (env === 'prod' && java.lang.System.getProperty('karate.confirmProd') !== 'true') {
+        throw new Error('PRODUCTION execution blocked. Use -Dkarate.confirmProd=true with your command to proceed.');
     }
 
     config.commonHeaders['x-sk'] = config.API_X_SK;
     return config;
-
-
 }
