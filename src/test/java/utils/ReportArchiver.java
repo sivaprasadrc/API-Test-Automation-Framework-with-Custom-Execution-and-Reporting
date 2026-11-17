@@ -11,7 +11,7 @@ import java.nio.file.attribute.BasicFileAttributes;
 
 
 public class ReportArchiver {
-    public static void reportArchiver(String reportStamp, String env) throws IOException {
+    public static Path  reportArchiver(String reportStamp, String env) throws IOException {
         Path source = Paths.get("target/karate-reports");
         Path destination = Paths.get("test-output/"+env+"/karate-reports-"+env+"-"+reportStamp);
         if (!Files.exists(source) || !Files.isDirectory(source)) {
@@ -34,5 +34,6 @@ public class ReportArchiver {
             }
 
         });
+        return destination;
     }
 }

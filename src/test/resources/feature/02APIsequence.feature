@@ -4,12 +4,14 @@ Feature: Home Loan
   #Dependencies
     * def auth = callonce read('classpath:auth/authentication.feature')
     * def applicationCreation = callonce read('classpath:feature/01Initialization.feature')
+    * def FeatureMetadataCollector = Java.type('utils/FeatureMetadataCollector')
     * def PayloadEncryptor = Java.type('utils.PayloadEncryptor')
     * def PayloadDecryptor = Java.type('utils.PayloadDecryptor')
     * def scenarioName = karate.info.scenarioName
 
   #Requisites
     * def applicationID = applicationCreation.applicationID
+    * eval FeatureMetadataCollector.addMetadata(karate.info.featureFileName,'applicationID',applicationID)
     * def isDocumentAttach = scenarioName == 'Document Attach'
     * def pathLink = isDocumentAttach ? documentPathA+applicationID+documentPathB:flowPath
     * def paramLink = isDocumentAttach ? {} : flowParams

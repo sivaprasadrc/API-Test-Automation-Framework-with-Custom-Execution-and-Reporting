@@ -10,10 +10,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestRunnerAPItrigger {
     @Test
-    void executeKarateFeatures() throws IOException, IOException {
-        ExecutionConfig config = new ExecutionConfig(
-                "classpath:feature/01Initialization.feature"
-        );
+    void executeKarateFeatures() throws IOException {
+        ExecutionConfig config = new ExecutionConfig("classpath:feature/01Initialization.feature");
 
         KarateExecutionService.executeFeatures(config);
     }
