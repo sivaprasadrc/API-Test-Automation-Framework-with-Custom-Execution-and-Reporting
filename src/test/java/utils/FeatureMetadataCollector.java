@@ -8,8 +8,9 @@ public class FeatureMetadataCollector {
     public static void addMetadata(String featureName, String key, Object value){
         metadata.computeIfAbsent(featureName,k->new ConcurrentHashMap<>()).put(key,value);
     }
-    public static void printMetadata() {
+    public static Map<String, Map<String, Object>> printMetadata() {
         System.out.println("Meta Data");
         System.out.println(metadata);
+        return metadata;
     }
 }

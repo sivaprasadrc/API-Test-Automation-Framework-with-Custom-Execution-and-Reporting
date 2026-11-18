@@ -4,7 +4,7 @@ Feature: Home Loan
   #Dependencies
     * def auth = callonce read('classpath:auth/authentication.feature')
     * def applicationCreation = callonce read('classpath:feature/01Initialization.feature')
-    * def FeatureMetadataCollector = Java.type('utils/FeatureMetadataCollector')
+    * def FeatureMetadataCollector = Java.type('utils.FeatureMetadataCollector')
     * def PayloadEncryptor = Java.type('utils.PayloadEncryptor')
     * def PayloadDecryptor = Java.type('utils.PayloadDecryptor')
     * def scenarioName = karate.info.scenarioName

@@ -5,6 +5,7 @@ import com.intuit.karate.Runner;
 import utils.FeatureMetadataCollector;
 import utils.GenericUtils;
 import utils.ReportArchiver;
+import utils.ReportCustomizer;
 
 import javax.crypto.spec.PSource;
 import java.io.IOException;
@@ -21,9 +22,9 @@ public class KarateExecutionService {
             System.out.println("Karate execution completed. Failed scenarios: "+ results.getFailCount());
             System.out.println("Execution Environment: "+env);
             System.out.println("Execution Threads: "+threads);
-            FeatureMetadataCollector.printMetadata();
         } finally {
             Path destination = ReportArchiver.reportArchiver(reportStamp,env);
+            ReportCustomizer.reportieCustomizer(FeatureMetadataCollector.printMetadata(), String.valueOf(destination),"karate-summary.html","applicationID");
         }
         return results;
     }

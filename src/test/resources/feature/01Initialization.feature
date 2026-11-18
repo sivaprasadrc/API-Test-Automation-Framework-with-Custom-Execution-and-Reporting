@@ -45,9 +45,9 @@ Background:
     When method POST
     Then status 200
 
-  Scenario: Create Application
-
-
+#  Scenario: Create Application
+#
+#
 #    * def requestBody = read('classpath:payloads/createApplication/04createApplication.json')
 #    * def jsonString = karate.pretty(requestBody)
 #    * def encryptedPayload = PayloadEncryptor.encryptor(jsonString,secretKey)
