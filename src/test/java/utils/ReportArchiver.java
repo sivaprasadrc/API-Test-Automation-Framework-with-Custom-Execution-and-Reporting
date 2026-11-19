@@ -34,6 +34,29 @@ public class ReportArchiver {
             }
 
         });
+        createReportShortcut(destination);
         return destination;
+    }
+
+    private static void createReportShortcut(Path destination) throws IOException {
+        Path shortcut = Paths.get("test-output/Latest Report.lnk");
+        Path reportFile = destination.resolve("karate-summary.html");
+        String command = "$s = (New-Object -ComObject WScript.Shell)"
+                + ".CreateShortcut('" + shortcut.toAbsolutePath() + "');"
+                + "$s.TargetPath = '" + reportFile.toAbsolutePath() + "';"
+                + "$s.WorkingDirectory = '" + destination.toAbsolutePath() + "';"
+                + "$s.Save()";
+        Process process = new ProcessBuilder(
+                "powershell.exe", "-NoProfile", "-Command", command
+        ).inheritIO().start();
+
+        try {
+            if (process.waitFor() != 0) {
+                throw new IOException("Failed to create report shortcut.");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException("Shortcut creation interrupted.", e);
+        }
     }
 }

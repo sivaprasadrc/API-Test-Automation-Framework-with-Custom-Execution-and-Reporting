@@ -45,17 +45,17 @@ Background:
     When method POST
     Then status 200
 
-#  Scenario: Create Application
-#
-#
-#    * def requestBody = read('classpath:payloads/createApplication/04createApplication.json')
-#    * def jsonString = karate.pretty(requestBody)
-#    * def encryptedPayload = PayloadEncryptor.encryptor(jsonString,secretKey)
-#    And request encryptedPayload
-#    When method POST
-#    Then status 200
-#
-#    * def encryptedResponse = response.trim().replace(/^"|"$/g, '')
-#    * def jsonString  = PayloadDecryptor.decryptor(encryptedResponse, secretKey)
-#    * def decryptedResponse = karate.fromString(jsonString)
-#    * def applicationID =  decryptedResponse.data['application_id']
+  Scenario: Create Application
+
+
+    * def requestBody = read('classpath:payloads/createApplication/04createApplication.json')
+    * def jsonString = karate.pretty(requestBody)
+    * def encryptedPayload = PayloadEncryptor.encryptor(jsonString,secretKey)
+    And request encryptedPayload
+    When method POST
+    Then status 200
+
+    * def encryptedResponse = response.trim().replace(/^"|"$/g, '')
+    * def jsonString  = PayloadDecryptor.decryptor(encryptedResponse, secretKey)
+    * def decryptedResponse = karate.fromString(jsonString)
+    * def applicationID =  decryptedResponse.data['application_id']

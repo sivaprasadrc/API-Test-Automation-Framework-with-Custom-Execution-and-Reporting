@@ -84,7 +84,11 @@ public class ReportCustomizer {
                 continue;
             }
             String featureName = getFeatureName(firstCell.text());
+            System.out.println(featureVsColumn);
             String value = featureVsColumn.get(featureName);
+            System.out.println(value);
+            System.out.println(columnIndex);
+            System.out.println(row.select("td").get(columnIndex).text());
             if (value != null) {
                 row.select("td").get(columnIndex).text(value);
             }
